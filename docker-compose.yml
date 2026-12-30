@@ -1,0 +1,18 @@
+version: "3.9"
+
+services:
+  html2apk-bot:
+    build: .
+    container_name: html2apk-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      # Monta seu keystore real de fora do container (NUNCA copie o
+      # keystore para dentro da imagem/repositorio).
+      - ./keystore/minha.keystore:/app/keystore/minha.keystore:ro
+      # Cache do Gradle entre reinicios, evita rebaixar dependencias
+      - gradle-cache:/root/.gradle
+
+volumes:
+  gradle-cache:

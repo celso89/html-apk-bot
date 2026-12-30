@@ -1,0 +1,49 @@
+# ---------------------------------------------------------------------
+# render.yaml - Blueprint de deploy para o HTML -> APK Bot no Render
+# ---------------------------------------------------------------------
+# Como usar:
+#   1. Suba esta pasta para um repositório Git (GitHub/GitLab).
+#   2. No Render Dashboard: New -> Blueprint -> selecione o repositório.
+#   3. O Render lê este arquivo e cria o Background Worker sozinho.
+#   4. Preencha os valores marcados como "sync: false" direto no
+#      Dashboard (Environment) — eles NUNCA ficam salvos neste
+#      arquivo nem no repositório.
+# ---------------------------------------------------------------------
+
+services:
+  - type: worker
+    name: html2apk-bot
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: standard          # builds Gradle/Android pedem RAM; evite o free tier
+    autoDeploy: true
+    envVars:
+      # --- Token do BOT (gerado pelo @BotFather no Telegram) ---
+      - key: HTML2APK_BOT_TOKEN
+        sync: false
+
+      # --- ID numérico do DONO (seu user id no Telegram) ---
+      # Opcional. NÃO restringe quem pode usar o bot — qualquer
+      # pessoa pode usá-lo por padrão. Serve só para liberar o botão
+      # "⚙️ Configurações restritas" no menu (visível só pra você),
+      # de onde dá pra ligar/desligar o acesso público quando quiser.
+      # Descubra seu ID conversando com @userinfobot no Telegram.
+      - key: OWNER_ID
+        sync: false
+
+      # --- Keystore para assinar o APK, em base64 ---
+      # Gere localmente com:
+      #   base64 -w 0 minha.keystore > minha.keystore.b64
+      # e cole o CONTEÚDO do .b64 aqui no Dashboard.
+      - key: KEYSTORE_BASE64
+        sync: false
+
+      - key: KEYSTORE_PASSWORD
+        sync: false
+
+      - key: KEY_ALIAS
+        sync: false
+
+      - key: KEY_PASSWORD
+        sync: false
